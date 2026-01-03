@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - TrendBuzzers</title>
+    <meta name="description" content="TrendBuzzers Admin Dashboard">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body class="admin-body">
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-header">
+            <h2>TrendBuzzers</h2>
+            <p class="admin-badge">Admin Portal</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="sidebar-link active" data-page="dashboard">
+                <span class="icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#products" class="sidebar-link" data-page="products">
+                <span class="icon">📦</span>
+                <span>Products</span>
+            </a>
+            <a href="#users" class="sidebar-link" data-page="users">
+                <span class="icon">👥</span>
+                <span>Users</span>
+            </a>
+            <a href="#orders" class="sidebar-link" data-page="orders">
+                <span class="icon">🛍️</span>
+                <span>Orders</span>
+            </a>
+            <a href="#analytics" class="sidebar-link" data-page="analytics">
+                <span class="icon">📈</span>
+                <span>Analytics</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="/" class="sidebar-link">
+                <span class="icon">🏠</span>
+                <span>Back to Site</span>
+            </a>
+            <a href="/login.html" class="sidebar-link">
+                <span class="icon">🚪</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+            <h1 id="page-title">Dashboard</h1>
+            <div class="admin-user">
+                <span class="admin-email" id="admin-email">admin@trendbuzzers.com</span>
+            </div>
+        </header>
+
+        <!-- Dashboard Page -->
+        <div class="admin-page active" id="dashboard-page">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, var(--color-ai), #a78bfa);">
+                        💰
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Total Revenue</p>
+                        <h3 class="stat-value">₹1,24,500</h3>
+                        <span class="stat-change positive">+12.5%</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, var(--color-business), #60a5fa);">
+                        📦
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Total Products</p>
+                        <h3 class="stat-value">18</h3>
+                        <span class="stat-change positive">+3 this month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, var(--color-dev), #34d399);">
+                        👥
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Total Users</p>
+                        <h3 class="stat-value">1,247</h3>
+                        <span class="stat-change positive">+156 this week</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, var(--color-design), #fbbf24);">
+                        🛍️
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Total Orders</p>
+                        <h3 class="stat-value">342</h3>
+                        <span class="stat-change positive">+28 today</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Revenue Overview</h3>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Top Categories</h3>
+                    <canvas id="categoriesChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="table-card">
+                <h3>Recent Orders</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-1234</td>
+                            <td>John Doe</td>
+                            <td>Master AI Tools in 2024</td>
+                            <td>₹499</td>
+                            <td><span class="status-badge success">Completed</span></td>
+                            <td>Jan 3, 2026</td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-1233</td>
+                            <td>Jane Smith</td>
+                            <td>Digital Marketing Playbook</td>
+                            <td>₹599</td>
+                            <td><span class="status-badge success">Completed</span></td>
+                            <td>Jan 3, 2026</td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-1232</td>
+                            <td>Mike Johnson</td>
+                            <td>Full-Stack Web Development</td>
+                            <td>₹899</td>
+                            <td><span class="status-badge pending">Processing</span></td>
+                            <td>Jan 2, 2026</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Products Page -->
+        <div class="admin-page" id="products-page">
+            <div class="page-header">
+                <h2>Product Management</h2>
+                <button class="btn btn-primary" id="add-product-btn">+ Add New Product</button>
+            </div>
+
+            <div class="table-card">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Sales</th>
+                            <th>Rating</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-table-body">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Users Page -->
+        <div class="admin-page" id="users-page">
+            <div class="page-header">
+                <h2>User Management</h2>
+            </div>
+
+            <div class="table-card">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Joined</th>
+                            <th>Orders</th>
+                            <th>Total Spent</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#USR-001</td>
+                            <td>John Doe</td>
+                            <td>john@example.com</td>
+                            <td>Dec 15, 2025</td>
+                            <td>5</td>
+                            <td>₹2,495</td>
+                            <td>
+                                <button class="btn-icon">👁️</button>
+                                <button class="btn-icon">✏️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#USR-002</td>
+                            <td>Jane Smith</td>
+                            <td>jane@example.com</td>
+                            <td>Dec 20, 2025</td>
+                            <td>3</td>
+                            <td>₹1,797</td>
+                            <td>
+                                <button class="btn-icon">👁️</button>
+                                <button class="btn-icon">✏️</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Orders Page -->
+        <div class="admin-page" id="orders-page">
+            <div class="page-header">
+                <h2>Order Management</h2>
+            </div>
+
+            <div class="table-card">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Products</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-1234</td>
+                            <td>John Doe</td>
+                            <td>2 items</td>
+                            <td>₹998</td>
+                            <td><span class="status-badge success">Completed</span></td>
+                            <td>Jan 3, 2026</td>
+                            <td>
+                                <button class="btn-icon">👁️</button>
+                                <button class="btn-icon">📄</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Analytics Page -->
+        <div class="admin-page" id="analytics-page">
+            <div class="page-header">
+                <h2>Analytics & Reports</h2>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Sales Trend (Last 30 Days)</h3>
+                    <canvas id="salesTrendChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>User Growth</h3>
+                    <canvas id="userGrowthChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Revenue by Category</h3>
+                    <canvas id="revenueByCategoryChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Top Selling Products</h3>
+                    <canvas id="topProductsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="/js/admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - TrendBuzzers</title>
+    <meta name="description" content="Access your purchased PDFs and account information">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-left">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="#" class="nav-link">My Library</a>
+                </div>
+
+                <div class="nav-center">
+                    <a href="/" class="logo">
+                        <img src="/assets/logo-placeholder.svg" alt="TrendBuzzers" id="logo-img">
+                    </a>
+                </div>
+
+                <div class="nav-right">
+                    <span class="nav-link" id="user-name">Account</span>
+                    <button class="btn btn-secondary" id="logout-btn"
+                        style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                        Logout
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>My Dashboard</h1>
+                <p class="dashboard-subtitle">Access your purchased PDFs and manage your account</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-value" id="total-purchases">0</div>
+                    <div class="stat-label">Total Purchases</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-value" id="total-spent">₹0</div>
+                    <div class="stat-label">Total Spent</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📥</div>
+                    <div class="stat-value" id="total-downloads">0</div>
+                    <div class="stat-label">Downloads</div>
+                </div>
+            </div>
+
+            <!-- Purchased PDFs -->
+            <div class="purchased-section">
+                <h2>My Library</h2>
+                <div class="purchased-grid" id="purchased-grid">
+                    <!-- Purchased items loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Purchase History -->
+            <div class="history-section">
+                <h2>Purchase History</h2>
+                <div class="history-table" id="history-table">
+                    <!-- History loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-copyright">&copy; 2024 TrendBuzzers. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="mailto:support@trendbuzzers.com">Contact Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/js/dashboard.js"></script>
+</body>
+
+</html>
