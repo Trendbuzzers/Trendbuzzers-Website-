@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrendBuzzers - Smart Digital Knowledge for Gen Z</title>
+  <meta name="description"
+    content="Discover premium PDF resources on AI tools, productivity, and knowledge. Built for Gen Z professionals.">
+  <link rel="stylesheet" href="/css/styles.css?v=2.0">
+  <link rel="stylesheet" href="/css/filters.css">
+  <link rel="stylesheet" href="/css/wishlist.css">`r`n  \u003clink rel="stylesheet" href="/css/vibrant-theme.css?v=1.0"\u003e
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <div class="nav-left">
+          <a href="#" class="nav-link">About Us</a>
+          <div class="dropdown">
+            <button class="nav-link dropdown-toggle">Categories</button>
+            <div class="dropdown-menu">
+              <a href="#" class="dropdown-item">AI Tools</a>
+              <a href="#" class="dropdown-item">Books</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-search">
+          <div class="search-container">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Search products...">
+          </div>
+        </div>
+
+        <div class="nav-center">
+          <a href="/" class="logo">
+            <img src="/assets/logo-placeholder.svg" alt="TrendBuzzers" id="logo-img">
+          </a>
+        </div>
+
+        <div class="nav-right">
+          <a href="/wishlist.html" class="nav-link">
+            ❤️ Wishlist
+            <span class="wishlist-count" id="wishlist-count">0</span>
+          </a>
+          <a href="/login.html" class="nav-link">My Account</a>
+          <a href="/cart.html" class="cart-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="cart-count" id="cart-count">0</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">Smart Digital Knowledge<br>for the Modern Mind</h1>
+      <p class="hero-subtitle">Premium PDF resources on AI, productivity, and innovation</p>
+      <a href="/browse.html" class="btn btn-primary">Explore PDFs</a>
+    </div>
+  </section>
+
+  <!-- Banner Carousel -->
+  <section class="carousel-section">
+    <div class="container">
+      <div class="carousel" id="banner-carousel">
+        <div class="carousel-track">
+          <!-- Slide 1: Featured -->
+          <div class="carousel-slide active">
+            <div class="banner-card featured">
+              <span class="banner-tag">Featured</span>
+              <h2>Master AI Tools in 2024</h2>
+              <p>Complete guide to ChatGPT, Midjourney, and cutting-edge AI platforms</p>
+              <a href="/product.html?id=1" class="btn btn-secondary">View Details</a>
+            </div>
+          </div>
+
+          <!-- Slide 2: New -->
+          <div class="carousel-slide">
+            <div class="banner-card new">
+              <span class="banner-tag">New Release</span>
+              <h2>Productivity Hacks for Gen Z</h2>
+              <p>Time management strategies that actually work for young professionals</p>
+              <a href="#" class="btn btn-secondary">View Details</a>
+            </div>
+          </div>
+
+          <!-- Slide 3: Coming Soon -->
+          <div class="carousel-slide">
+            <div class="banner-card coming-soon">
+              <span class="banner-tag">Coming Soon</span>
+              <h2>The Future of Work</h2>
+              <p>Navigate remote work, AI automation, and career growth in the digital age</p>
+              <a href="#" class="btn btn-secondary">Notify Me</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-indicators">
+          <button class="indicator active" data-slide="0"></button>
+          <button class="indicator" data-slide="1"></button>
+          <button class="indicator" data-slide="2"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <h2 class="section-title">Featured Products</h2>
+
+      <!-- Filter Controls -->
+      <div class="filter-controls">
+        <!-- Category Filters -->
+        <div class="filter-group">
+          <label class="filter-label">Category:</label>
+          <div class="category-filters">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="ai">🤖 AI Tools</button>
+            <button class="filter-btn" data-category="business">📈 Business</button>
+            <button class="filter-btn" data-category="dev">💻 Development</button>
+            <button class="filter-btn" data-category="design">🎨 Design</button>
+            <button class="filter-btn" data-category="academic">📚 Academic</button>
+          </div>
+        </div>
+
+        <!-- Price Filter & Sort -->
+        <div class="filter-group filter-row">
+          <div class="price-filter">
+            <label class="filter-label">Max Price: ₹<span id="price-value">1000</span></label>
+            <input type="range" id="price-range" min="0" max="1000" value="1000" step="50">
+          </div>
+
+          <div class="sort-filter">
+            <label class="filter-label">Sort by:</label>
+            <select id="sort-select" class="sort-select">
+              <option value="default">Default</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="newest">Newest First</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Results Count -->
+        <div class="results-info">
+          <span id="results-count">18 products</span>
+          <button id="clear-filters" class="clear-filters-btn">Clear Filters</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="products-grid">
+        <!-- Products will be loaded dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <p class="footer-copyright">&copy; 2024 TrendBuzzers. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Privacy Policy</a>
+          <a href="mailto:support@trendbuzzers.com">Contact Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/carousel.js"></script>
+  <script type="module" src="/js/products.js"></script>
+  <script type="module" src="/js/filters.js"></script>
+  <script type="module" src="/js/search-redirect.js"></script>
+  <script type="module" src="/js/wishlist.js"></script>
+</body>
+
+\u003c/html\u003e
+

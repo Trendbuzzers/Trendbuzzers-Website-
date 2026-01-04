@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrendBuzzers - Smart Digital Knowledge for Gen Z</title>
+  <meta name="description" content="Discover premium PDF resources on AI tools, productivity, and knowledge. Built for Gen Z professionals.">
+  <link rel="stylesheet" href="/css/styles.css?v=2.0">
+  <link rel="stylesheet" href="/css/filters.css">
+  <link rel="stylesheet" href="/css/wishlist.css">
+  <link rel="stylesheet" href="/css/vibrant-theme.css?v=1.0">
+</head>

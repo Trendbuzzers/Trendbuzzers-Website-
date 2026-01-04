@@ -119,3 +119,7 @@
         flex-direction: column;
     }
 }
+/* Product Image Section - for wishlist button positioning */
+.product-image-section {
+  position: relative;
+}

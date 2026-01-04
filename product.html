@@ -6,8 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Details - TrendBuzzers</title>
     <meta name="description" content="View detailed information about our premium PDF products">
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/styles.css?v=2.0">
     <link rel="stylesheet" href="/css/product.css">
+    <link rel="stylesheet" href="/css/wishlist.css">
 </head>
 
 <body>
@@ -17,6 +18,7 @@
             <nav class="nav">
                 <div class="nav-left">
                     <a href="/" class="nav-link">← Back to Home</a>
+                    <a href="/browse.html" class="nav-link">Browse</a>
                 </div>
 
                 <div class="nav-center">
@@ -26,6 +28,11 @@
                 </div>
 
                 <div class="nav-right">
+                    <a href="/wishlist.html" class="nav-link">
+                        ❤️ Wishlist
+                        <span class="wishlist-count" id="wishlist-count">0</span>
+                    </a>
+                    <a href="/login.html" class="nav-link">My Account</a>
                     <a href="/cart.html" class="cart-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
@@ -46,6 +53,16 @@
             <div class="product-layout" id="product-content">
                 <!-- Content loaded dynamically -->
             </div>
+
+            <!-- Reviews Section -->
+            <div class="reviews-section" id="reviews-section">
+                <!-- Reviews loaded dynamically -->
+            </div>
+
+            <!-- Related Products -->
+            <div class="related-products" id="related-products">
+                <!-- Related products loaded dynamically -->
+            </div>
         </div>
     </section>
 
@@ -63,7 +80,9 @@
         </div>
     </footer>
 
+    <script type="module" src="/js/main.js"></script>
     <script type="module" src="/js/product-detail.js"></script>
+    <script type="module" src="/js/wishlist.js"></script>
 </body>
 
 </html>

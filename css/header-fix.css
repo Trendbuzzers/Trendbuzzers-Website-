@@ -1,0 +1,241 @@
+/* ULTIMATE HEADER FIX - Clean 3-Column Layout */
+
+/* Hide unwanted */
+.dropdown,
+.nav-search {
+    display: none !important;
+}
+
+/* Header - Reduced Height */
+.header {
+    background: white !important;
+    padding: 0.8rem 0 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+}
+
+.container {
+    max-width: 100% !important;
+    padding: 0 2.5rem !important;
+}
+
+/* 3-Column Grid Layout - Adjusted */
+.nav {
+    display: grid !important;
+    grid-template-columns: 150px 1fr 550px !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+}
+
+/* Column 1: About Us */
+.nav-left {
+    justify-self: start !important;
+}
+
+.nav-left .nav-link {
+    padding: 0.65rem 1.2rem !important;
+    background: linear-gradient(135deg, #f3e8ff, #fce7f3) !important;
+    border-radius: 10px !important;
+    color: #7c3aed !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    text-decoration: none !important;
+    transition: all 0.3s !important;
+    display: inline-block !important;
+}
+
+.nav-left .nav-link:hover {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa) !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Column 2: Logo + Search (Centered) */
+.nav-center-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2rem !important;
+}
+
+.logo {
+    font-size: 2rem !important;
+    font-weight: 900 !important;
+    background: linear-gradient(135deg, #7c3aed, #ec4899) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    text-decoration: none !important;
+    font-family: 'Inter', sans-serif !important;
+    white-space: nowrap !important;
+}
+
+/* Search Box */
+.search-container {
+    position: relative !important;
+    width: 240px !important;
+    margin-top: 0.2rem !important;
+}
+
+.search-icon {
+    position: absolute !important;
+    left: 0.9rem !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    color: #7c3aed !important;
+    pointer-events: none !important;
+}
+
+.search-input {
+    width: 100% !important;
+    padding: 0.65rem 0.9rem 0.65rem 2.3rem !important;
+    border: 2px solid #e5e7eb !important;
+    border-radius: 50px !important;
+    font-size: 0.85rem !important;
+    background: #f9fafb !important;
+    transition: all 0.3s !important;
+}
+
+.search-input:focus {
+    outline: none !important;
+    border-color: #7c3aed !important;
+    background: white !important;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1) !important;
+}
+
+/* Column 3: Buttons (Right) */
+.nav-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    justify-self: end !important;
+}
+
+/* Wishlist & Account Buttons - Smaller */
+.nav-btn,
+.wishlist-btn,
+.account-btn {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.3rem !important;
+    padding: 0.55rem 0.75rem !important;
+    background: linear-gradient(135deg, #fef3f2, #fce7f3) !important;
+    border-radius: 10px !important;
+    color: #374151 !important;
+    font-weight: 600 !important;
+    font-size: 0.75rem !important;
+    text-decoration: none !important;
+    transition: all 0.3s !important;
+    white-space: nowrap !important;
+}
+
+.nav-btn:hover,
+.wishlist-btn:hover,
+.account-btn:hover {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa) !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+}
+
+.account-btn {
+    background: linear-gradient(135deg, #eff6ff, #f0f9ff) !important;
+}
+
+.account-btn:hover {
+    background: linear-gradient(135deg, #3b82f6, #7c3aed) !important;
+}
+
+/* Icons */
+.heart-icon,
+.nav-btn svg,
+.account-btn svg {
+    flex-shrink: 0 !important;
+}
+
+.wishlist-btn:hover .heart-icon path {
+    fill: #ef4444 !important;
+    stroke: #ef4444 !important;
+}
+
+/* Wishlist Count */
+.wishlist-count {
+    background: #7c3aed !important;
+    color: white !important;
+    padding: 0.15rem 0.4rem !important;
+    border-radius: 50px !important;
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+}
+
+/* Cart - Smaller */
+.cart-icon {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #f3e8ff, #fce7f3) !important;
+    color: #7c3aed !important;
+    transition: all 0.3s !important;
+    flex-shrink: 0 !important;
+}
+
+.cart-icon:hover {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa) !important;
+    color: white !important;
+    transform: translateY(-2px) scale(1.05) !important;
+}
+
+.cart-count {
+    position: absolute !important;
+    top: -4px !important;
+    right: -4px !important;
+    background: #ef4444 !important;
+    color: white !important;
+    padding: 0.15rem 0.35rem !important;
+    border-radius: 50px !important;
+    font-size: 0.65rem !important;
+    font-weight: 700 !important;
+}
+
+/* PDF Cards */
+.product-card h3,
+.product-title {
+    font-size: 1.1rem !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+}
+
+.product-card .product-description,
+.product-description {
+    font-size: 0.85rem !important;
+    line-height: 1.5 !important;
+}
+
+/* Mobile */
+@media (max-width: 1200px) {
+    .nav {
+        grid-template-columns: auto 1fr auto !important;
+    }
+
+    .search-container {
+        width: 200px !important;
+    }
+}
+
+@media (max-width: 968px) {
+    .nav {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+
+    .nav-left,
+    .nav-center-wrapper,
+    .nav-right {
+        justify-self: center !important;
+    }
+}

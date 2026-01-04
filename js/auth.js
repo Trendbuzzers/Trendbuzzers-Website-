@@ -1,4 +1,9 @@
-// Authentication functionality
+// Authentication functionality with Admin Support
+const ADMIN_CREDENTIALS = {
+    email: 'trendbuzzers23@gmail.com',
+    password: 'trendbuzzers@adminportal123'
+};
+
 class Auth {
     constructor() {
         this.currentUser = this.loadCurrentUser();
@@ -15,33 +20,42 @@ class Auth {
     }
 
     signup(name, email, password) {
-        // Get existing users
         const users = JSON.parse(localStorage.getItem('users') || '[]');
 
-        // Check if user exists
         if (users.find(u => u.email === email)) {
             return { success: false, message: 'Email already registered' };
         }
 
-        // Create new user
         const newUser = {
             id: Date.now(),
             name,
             email,
-            password, // In production, this would be hashed
+            password,
             createdAt: new Date().toISOString()
         };
 
         users.push(newUser);
         localStorage.setItem('users', JSON.stringify(users));
 
-        // Auto login
         this.saveCurrentUser({ id: newUser.id, name: newUser.name, email: newUser.email });
 
         return { success: true, user: newUser };
     }
 
     login(email, password) {
+        // Check admin credentials first
+        if (email === ADMIN_CREDENTIALS.email && password === ADMIN_CREDENTIALS.password) {
+            const adminSession = {
+                authenticated: true,
+                email: email,
+                isAdmin: true,
+                timestamp: Date.now()
+            };
+            sessionStorage.setItem('admin_session', JSON.stringify(adminSession));
+            return { success: true, isAdmin: true, user: { email } };
+        }
+
+        // Regular user login
         const users = JSON.parse(localStorage.getItem('users') || '[]');
         const user = users.find(u => u.email === email && u.password === password);
 
@@ -50,11 +64,12 @@ class Auth {
         }
 
         this.saveCurrentUser({ id: user.id, name: user.name, email: user.email });
-        return { success: true, user };
+        return { success: true, isAdmin: false, user };
     }
 
     logout() {
         localStorage.removeItem('currentUser');
+        sessionStorage.removeItem('admin_session');
         this.currentUser = null;
     }
 
@@ -100,8 +115,13 @@ function initLoginForm() {
         const result = auth.login(email, password);
 
         if (result.success) {
-            alert('Login successful!');
-            window.location.href = '/dashboard.html';
+            if (result.isAdmin) {
+                alert('Admin login successful!');
+                window.location.href = '/admin.html';
+            } else {
+                alert('Login successful!');
+                window.location.href = '/';
+            }
         } else {
             alert(result.message);
         }
@@ -123,7 +143,7 @@ function initSignupForm() {
 
         if (result.success) {
             alert('Account created successfully!');
-            window.location.href = '/dashboard.html';
+            window.location.href = '/';
         } else {
             alert(result.message);
         }
@@ -132,12 +152,6 @@ function initSignupForm() {
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
-    // Redirect if already logged in
-    if (auth.isLoggedIn()) {
-        window.location.href = '/dashboard.html';
-        return;
-    }
-
     initTabs();
     initLoginForm();
     initSignupForm();

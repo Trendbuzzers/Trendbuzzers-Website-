@@ -1,0 +1,559 @@
+/* VIBRANT PURPLE THEME - COMPLETE REDESIGN */
+
+/* ===== ANIMATIONS ===== */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* ===== SEARCH BAR ===== */
+.search-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+}
+
+.search-bar {
+    width: 100%;
+    padding: 1.25rem 3.5rem 1.25rem 1.5rem !important;
+    border: 3px solid #7c3aed !important;
+    border-radius: 50px !important;
+    font-size: 1.05rem !important;
+    background: white !important;
+    box-shadow: 0 10px 40px rgba(124, 58, 237, 0.2) !important;
+    transition: all 0.3s !important;
+}
+
+.search-bar:focus {
+    outline: none !important;
+    border-color: #a78bfa !important;
+    box-shadow: 0 15px 50px rgba(124, 58, 237, 0.3), 0 0 0 4px rgba(124, 58, 237, 0.1) !important;
+    transform: translateY(-2px) !important;
+}
+
+.search-bar::placeholder {
+    color: #9ca3af !important;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #ddd6fe 100%);
+    padding: 5rem 0 !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem) !important;
+    font-weight: 900 !important;
+    background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem !important;
+    line-height: 1.1 !important;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.hero-subtitle {
+    font-size: 1.35rem !important;
+    color: #6b7280 !important;
+    margin-bottom: 2.5rem !important;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero .btn-primary {
+    padding: 1.25rem 3rem !important;
+    font-size: 1.15rem !important;
+    border-radius: 50px !important;
+    background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%) !important;
+    box-shadow: 0 15px 40px rgba(124, 58, 237, 0.4) !important;
+    animation: fadeInUp 1.2s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.hero .btn-primary:hover::before {
+    left: 100%;
+}
+
+/* ===== SECTION TITLES ===== */
+.section-title {
+    font-size: 2.75rem !important;
+    font-weight: 900 !important;
+    text-align: center;
+    margin-bottom: 3.5rem !important;
+    position: relative;
+    color: #111827 !important;
+}
+
+/* Removed purple underline decoration */
+/* ===== PRODUCT CARDS - FURTHER REDUCED ===== */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+}
+
+.product-card {
+    background: white !important;
+    border: none !important;
+    border-radius: 18px !important;
+    padding: 1.25rem !important;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08) !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #7c3aed, #ec4899, #f59e0b);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+}
+
+.product-card:hover::before {
+    transform: scaleX(1);
+}
+
+.product-card:hover {
+    transform: translateY(-8px) scale(1.02) !important;
+    box-shadow: 0 15px 45px rgba(124, 58, 237, 0.25) !important;
+}
+
+.product-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.product-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.product-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.product-card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.product-card:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.product-card:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+.product-icon {
+    width: 70px !important;
+    height: 70px !important;
+    margin: 0 auto 1rem !important;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(236, 72, 153, 0.1)) !important;
+    border-radius: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 2.5rem !important;
+    transition: transform 0.3s !important;
+    border: 2px solid rgba(124, 58, 237, 0.2) !important;
+}
+
+.product-card:hover .product-icon {
+    transform: scale(1.1) rotate(5deg) !important;
+}
+
+.product-title {
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    color: #111827 !important;
+    margin-bottom: 0.5rem !important;
+    line-height: 1.3 !important;
+}
+
+.product-description {
+    color: #6b7280 !important;
+    font-size: 0.8rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 1rem !important;
+}
+
+.product-price {
+    font-size: 1.6rem !important;
+    font-weight: 900 !important;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem !important;
+}
+
+.product-actions .btn {
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    padding: 0.65rem 1.1rem !important;
+    transition: all 0.3s !important;
+    font-size: 0.8rem !important;
+}
+
+.product-actions .btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa) !important;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3) !important;
+}
+
+.product-actions .btn-primary:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4) !important;
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: rgba(255, 255, 255, 0.95) !important;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* ===== CAROUSEL ===== */
+.carousel-item {
+    background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%) !important;
+    border-radius: 24px !important;
+    padding: 4rem 3rem !important;
+    border: 3px solid rgba(124, 58, 237, 0.2) !important;
+    box-shadow: 0 15px 50px rgba(124, 58, 237, 0.15) !important;
+}
+
+.carousel-title {
+    font-size: 2.5rem !important;
+    font-weight: 900 !important;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem !important;
+    }
+}
+
+/* Improved Carousel Design */
+.carousel-item {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.05), rgba(236, 72, 153, 0.05)) !important;
+    border: 3px solid rgba(124, 58, 237, 0.15) !important;
+    border-radius: 24px !important;
+    padding: 3rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 3rem !important;
+    min-height: 400px !important;
+}
+
+.carousel-image {
+    flex: 0 0 300px;
+    height: 300px;
+    object-fit: contain;
+}
+
+.carousel-content {
+    flex: 1;
+    text-align: left;
+}
+
+.carousel-title {
+    font-size: 2.5rem !important;
+    font-weight: 900 !important;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem !important;
+}
+
+.carousel-description {
+    font-size: 1.1rem;
+    color: #6b7280;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.carousel-item .btn {
+    padding: 1rem 2.5rem !important;
+    font-size: 1.05rem !important;
+    border-radius: 50px !important;
+    background: linear-gradient(135deg, #7c3aed, #a78bfa) !important;
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3) !important;
+}
+
+@media (max-width: 768px) {
+    .carousel-item {
+        flex-direction: column !important;
+        text-align: center !important;
+        padding: 2rem !important;
+    }
+
+    .carousel-content {
+        text-align: center;
+    }
+
+    .carousel-image {
+        flex: 0 0 200px;
+        height: 200px;
+    }
+}
+
+/* Hero Section Decorations - DISABLED */
+.hero::before,
+.hero::after {
+    display: none !important;
+}
+
+/* Floating Stars Animation - DISABLED */
+.hero-content::before,
+.hero-content::after {
+    display: none !important;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* New Releases Section Decorations */
+.products-section {
+    position: relative;
+}
+
+.section-title {
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::before {
+    content: '';
+    position: absolute;
+    left: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    right: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    animation: bounce 2s ease-in-out infinite 1s;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(-50%) translateX(0);
+    }
+
+    50% {
+        transform: translateY(-50%) translateX(10px);
+    }
+}
+
+/* ===== DECORATIVE STICKERS ===== */
+/* Hero Section Stickers */
+.hero {
+    position: relative;
+    overflow: visible !important;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    left: 5%;
+    bottom: 10%;
+    width: 120px;
+    height: 120px;
+    background: url('/assets/book-sticker.png') no-repeat center;
+    background-size: contain;
+    opacity: 0.9;
+    animation: float 6s ease-in-out infinite;
+    z-index: 1;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    right: 5%;
+    top: 15%;
+    width: 100px;
+    height: 100px;
+    background: url('/assets/lightbulb-sticker.png') no-repeat center;
+    background-size: contain;
+    opacity: 0.9;
+    animation: float 6s ease-in-out infinite 2s;
+    z-index: 1;
+}
+
+/* Carousel Section Stickers */
+.carousel {
+    position: relative;
+}
+
+.carousel::before {
+    content: '';
+    position: absolute;
+    left: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 110px;
+    height: 110px;
+    background: url('/assets/rocket-sticker.png') no-repeat center;
+    background-size: contain;
+    opacity: 0.85;
+    animation: float 7s ease-in-out infinite 1s;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.carousel::after {
+    content: '';
+    position: absolute;
+    right: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 110px;
+    height: 110px;
+    background: url('/assets/laptop-sticker.png') no-repeat center;
+    background-size: contain;
+    opacity: 0.85;
+    animation: float 7s ease-in-out infinite 3s;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Floating animation */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(3deg);
+    }
+}
+
+/* Mobile - hide stickers on small screens */
+@media (max-width: 968px) {
+
+    .hero::before,
+    .hero::after,
+    .carousel::before,
+    .carousel::after {
+        display: none;
+    }
+}

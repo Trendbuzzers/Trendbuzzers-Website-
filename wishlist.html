@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - TrendBuzzers</title>
+    <meta name="description" content="Your saved favorite products">
+    <link rel="stylesheet" href="/css/styles.css?v=2.0">
+    <link rel="stylesheet" href="/css/filters.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-left">
+                    <a href="/" class="nav-link">← Home</a>
+                    <a href="/browse.html" class="nav-link">Browse</a>
+                </div>
+
+                <div class="nav-center">
+                    <a href="/" class="logo">
+                        <img src="/assets/logo-placeholder.svg" alt="TrendBuzzers" id="logo-img">
+                    </a>
+                </div>
+
+                <div class="nav-right">
+                    <a href="/login.html" class="nav-link">My Account</a>
+                    <a href="/wishlist.html" class="nav-link">
+                        ❤️ Wishlist
+                        <span class="wishlist-count" id="wishlist-count">0</span>
+                    </a>
+                    <a href="/cart.html" class="cart-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Wishlist Section -->
+    <section class="wishlist-section">
+        <div class="container">
+            <div class="wishlist-header">
+                <h1 class="wishlist-title">My Wishlist</h1>
+                <p class="wishlist-subtitle">Your saved favorite products</p>
+            </div>
+
+            <!-- Wishlist Content -->
+            <div id="wishlist-content">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-copyright">&copy; 2024 TrendBuzzers. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="mailto:support@trendbuzzers.com">Contact Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/wishlist-page.js"></script>
+</body>
+
+</html>

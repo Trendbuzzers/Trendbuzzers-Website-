@@ -1,5 +1,6 @@
 // Product data and rendering
 import cart from './cart.js';
+import reviewsManager from './reviews.js';
 
 const products = [
     // AI Tools Category
@@ -51,7 +52,7 @@ const products = [
             'Style guide included'
         ]
     },
-    
+
     // Business & Marketing Category
     {
         id: 4,
@@ -101,7 +102,7 @@ const products = [
             'Conversion optimization'
         ]
     },
-    
+
     // Programming & Development Category
     {
         id: 7,
@@ -151,7 +152,7 @@ const products = [
             '8+ complete apps'
         ]
     },
-    
+
     // Design & Creativity Category
     {
         id: 10,
@@ -201,7 +202,7 @@ const products = [
             'Portfolio-ready projects'
         ]
     },
-    
+
     // Academic & Research Category
     {
         id: 13,
@@ -251,7 +252,7 @@ const products = [
             'Research applications'
         ]
     },
-    
+
     // Additional Popular Products
     {
         id: 16,
@@ -303,28 +304,75 @@ const products = [
     }
 ];
 
+// Product Card Creation
+function createProductCard(product) {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.dataset.category = product.category;
+    card.dataset.price = product.price;
+
+    // Get review data
+    const reviewData = reviewsManager.getProductReviews(product.id);
+    const avgRating = parseFloat(reviewData.averageRating) || 0;
+    const totalReviews = reviewData.totalReviews || 0;
+
+    // Generate star rating HTML
+    const fullStars = Math.floor(avgRating);
+    const hasHalfStar = avgRating % 1 >= 0.5;
+    const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+
+    const starsHTML = '★'.repeat(fullStars) +
+        (hasHalfStar ? '⯨' : '') +
+        '☆'.repeat(emptyStars);
+
+    card.innerHTML = `
+        <div class="product-icon">${product.icon}</div>
+        <h3 class="product-title">${product.title}</h3>
+        <p class="product-description">${product.description}</p>
+        
+        ${totalReviews > 0 ? `
+            <div class="product-rating" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                <div class="star-rating" style="color: #fbbf24; font-size: 1rem;">
+                    ${starsHTML}
+                </div>
+                <span style="color: #6b7280; font-size: 0.85rem;">${avgRating.toFixed(1)} (${totalReviews})</span>
+            </div>
+        ` : ''}
+        
+        <div class="product-price">₹${product.price}</div>
+        <div class="product-actions">
+            <button class="btn btn-primary add-to-cart" data-product-id="${product.id}">
+                Add to Cart
+            </button>
+            <button class="wishlist-btn" data-product-id="${product.id}" 
+                    aria-label="Add to wishlist">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" 
+                     stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+            </button>
+        </div>
+    `;
+
+    return card;
+}
+
 function renderProducts() {
     const grid = document.getElementById('products-grid');
     if (!grid) return;
 
-    grid.innerHTML = products.map(product => `
-    <div class="product-card category-${product.category}" data-id="${product.id}">
-      <div class="product-icon">${product.icon}</div>
-      <h3 class="product-title">${product.title}</h3>
-      <p class="product-description">${product.description}</p>
-      <div class="product-price">₹${product.price}</div>
-      <div class="product-actions">
-        <button class="btn btn-secondary view-details" data-id="${product.id}">View Details</button>
-        <button class="btn btn-primary add-to-cart" data-id="${product.id}">Add to Cart</button>
-      </div>
-    </div>
-  `).join('');
+    grid.innerHTML = ''; // Clear existing content
+
+    products.forEach(product => {
+        const card = createProductCard(product);
+        grid.appendChild(card);
+    });
 
     // Add event listeners
     grid.querySelectorAll('.add-to-cart').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
-            const productId = parseInt(btn.dataset.id);
+            const productId = parseInt(btn.dataset.productId);
             const product = products.find(p => p.id === productId);
 
             const result = cart.addItem(product);

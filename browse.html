@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Products - TrendBuzzers</title>
+    <meta name="description" content="Browse and search premium PDF resources">
+    <link rel="stylesheet" href="/css/styles.css?v=2.0">
+    <link rel="stylesheet" href="/css/filters.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-left">
+                    <a href="/" class="nav-link">← Home</a>
+                    <a href="#" class="nav-link">About Us</a>
+                </div>
+
+                <div class="nav-search">
+                    <div class="search-container">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="text" id="search-input" class="search-input" placeholder="Search products..."
+                            autofocus>
+                    </div>
+                </div>
+
+                <div class="nav-center">
+                    <a href="/" class="logo">
+                        <img src="/assets/logo-placeholder.svg" alt="TrendBuzzers" id="logo-img">
+                    </a>
+                </div>
+
+                <div class="nav-right">
+                    <a href="/login.html" class="nav-link">My Account</a>
+                    <a href="/cart.html" class="cart-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Browse Section -->
+    <section class="browse-section">
+        <div class="container">
+            <div class="browse-header">
+                <h1 class="browse-title">Browse Products</h1>
+                <p class="browse-subtitle">Discover premium PDF resources for learning and growth</p>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="filter-controls">
+                <!-- Category Filters -->
+                <div class="filter-group">
+                    <label class="filter-label">Category:</label>
+                    <div class="category-filters">
+                        <button class="filter-btn active" data-category="all">All</button>
+                        <button class="filter-btn" data-category="ai">🤖 AI Tools</button>
+                        <button class="filter-btn" data-category="business">📈 Business</button>
+                        <button class="filter-btn" data-category="dev">💻 Development</button>
+                        <button class="filter-btn" data-category="design">🎨 Design</button>
+                        <button class="filter-btn" data-category="academic">📚 Academic</button>
+                    </div>
+                </div>
+
+                <!-- Price Filter & Sort -->
+                <div class="filter-group filter-row">
+                    <div class="price-filter">
+                        <label class="filter-label">Max Price: ₹<span id="price-value">1000</span></label>
+                        <input type="range" id="price-range" min="0" max="1000" value="1000" step="50">
+                    </div>
+
+                    <div class="sort-filter">
+                        <label class="filter-label">Sort by:</label>
+                        <select id="sort-select" class="sort-select">
+                            <option value="default">Default</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="newest">Newest First</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Results Count -->
+                <div class="results-info">
+                    <span id="results-count">18 products</span>
+                    <button id="clear-filters" class="clear-filters-btn">Clear Filters</button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-copyright">&copy; 2024 TrendBuzzers. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="mailto:support@trendbuzzers.com">Contact Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/filters.js"></script>
+</body>
+
+</html>
